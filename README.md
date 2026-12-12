@@ -1,3 +1,7 @@
-# DREAM HOUSE — Fixed single-root release
+# DREAM HOUSE — Mobile Company Workspace
 
-See `START-HERE-AR.md` for the exact GitHub upload steps and the two PDF export modes.
+A mobile-first real-estate operations workspace for the DREAM HOUSE team.
+
+See `START-HERE-AR.md` for iPhone deployment steps, staff roles, Supabase Realtime setup, and PDF export notes.
+
+Run `TEAM-LIVE-UPDATE.sql` once in the existing Supabase project after deploying the files. Do not rerun `supabase.sql` for this update.
