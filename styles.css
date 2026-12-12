@@ -1683,3 +1683,241 @@ body.login-active #loginView .login-status{min-height:0!important;margin:9px 0 0
   body.login-active #loginView .login-welcome h1{font-size:23px!important}
 }
 @media(prefers-reduced-motion:reduce){body.login-active #loginView .login-logo{animation:none!important}}
+
+/* DREAM HOUSE — refined geometric architectural mark only; no global palette/layout changes. */
+.login-logo-wrap{
+  background:linear-gradient(145deg,#0B6266,#042B30)!important;
+  border:1px solid rgba(85,214,192,.62)!important;
+  box-shadow:0 12px 28px rgba(3,43,48,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.login-logo{
+  filter:drop-shadow(0 0 8px rgba(85,214,192,.34))!important;
+}
+
+/* DREAM HOUSE — unified deep-petrol + luminous-mint identity (site + standalone login). */
+:root{
+  --abyss:#041F23;
+  --midnight:#062B30;
+  --slate:#0A373A;
+  --carbon:#0D4143;
+  --plum:#145A59;
+  --border:rgba(151,232,216,.20);
+  --graphite:#16494A;
+  --steel:#2C6D69;
+  --smoke:#A7C4BD;
+  --ash:#D0E5DE;
+  --bone:#F2FBF7;
+  --coral:#73E5D0;
+  --blue:#55CDBD;
+  --violet:#8DEBD8;
+  --green:#A6F2DE;
+  --grad:linear-gradient(120deg,#42CDB8 0%,#8AF0D9 100%);
+}
+html,body{background:#041F23;color:#F2FBF7}
+body{accent-color:#73E5D0}
+.app{background:radial-gradient(900px 460px at 50% -140px,rgba(85,214,192,.18),transparent 72%),linear-gradient(180deg,#062B30 0%,#041F23 100%)!important;color:#F2FBF7}
+.topbar{background:rgba(4,31,35,.90)!important;border-bottom-color:rgba(151,232,216,.17)!important}
+.brand-mark{background:linear-gradient(145deg,#0D4546,#062B30)!important;border-color:rgba(115,229,208,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.brand-mark span{background:linear-gradient(120deg,#D8FFF2,#65E3CC)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.primary{background:linear-gradient(120deg,#35BDAA,#75E8D2)!important;color:#052B2D!important;box-shadow:0 8px 24px rgba(53,189,170,.16)!important}
+.primary:hover{background:linear-gradient(120deg,#78EBD5,#B1F8E6)!important;color:#04282B!important}
+.ghost,.icon-btn,.user-pill{border-color:rgba(151,232,216,.23)!important;background:rgba(11,61,63,.72)!important;color:#D7F1E9!important}
+.ghost:hover,.nav-pill:hover,.floating-nav button:hover{background:#155A58!important;color:#F5FFFB!important}
+.hero{border-color:rgba(151,232,216,.25)!important;background:linear-gradient(125deg,rgba(5,37,41,.97),rgba(10,67,67,.91)),radial-gradient(circle at 78% 18%,rgba(85,214,192,.25),transparent 34%)!important;box-shadow:0 18px 50px rgba(0,12,14,.18)}
+.hero:after{background:linear-gradient(120deg,rgba(58,196,177,.10),rgba(102,231,207,.22),rgba(16,100,95,.12))!important}
+.hero-stat,.announcement,.stat-card,.panel,.report-card,.property-card,.client-card,.team-intro,.team-instructions{background:linear-gradient(145deg,rgba(15,72,72,.92),rgba(7,48,52,.96))!important;border-color:rgba(151,232,216,.20)!important;color:#F0FAF6}
+.hero-stat strong,.stat-card strong,.prop-price{color:#A6F2DE!important}
+.hero-stat span,.hero-stat small,.stat-card small,.stat-card em,.prop-area,.property-row .meta,.panel-head span,.client-card p{color:#B4D1C8!important}
+.eyebrow,.announcement{color:#8FE8D5!important}
+h2 span,.report-icon{color:#9AF0DC!important}
+.nav-pills{background:rgba(5,39,43,.92)!important;border-color:rgba(151,232,216,.20)!important;box-shadow:0 10px 28px rgba(0,15,17,.16)}
+.nav-pill{color:#C2DCD4!important}
+.nav-pill.active{background:linear-gradient(120deg,#2AAE9F,#70E5CF)!important;color:#052B2D!important;box-shadow:0 5px 14px rgba(53,189,170,.16)}
+.property-row,.quick-action,.client-card,.team-member{background:rgba(5,43,47,.82)!important;border-color:rgba(151,232,216,.16)!important}
+.property-card.selected{background:linear-gradient(145deg,#10504F,#0A393D)!important;border-color:#70DCC8!important}
+.check{background:#0A373A!important;border-color:#397D75!important;color:#D9FFF3!important}
+.check.on{background:#49CBB6!important;border-color:#49CBB6!important;color:#052B2D!important}
+.tag,.system-badge,.field-hint{background:rgba(74,190,170,.10)!important;border-color:rgba(115,229,208,.25)!important;color:#B9F5E7!important}
+input,select,textarea,.form-grid input,.form-grid select,.modal-card textarea{background:#082F34!important;border-color:rgba(151,232,216,.24)!important;color:#F2FBF7!important}
+input::placeholder,textarea::placeholder{color:#91B4AA!important}
+input:focus,select:focus,textarea:focus{border-color:#70E5D0!important;box-shadow:0 0 0 3px rgba(112,229,208,.14)!important}
+.modal{background:rgba(1,19,22,.78)!important}
+.modal-card{background:linear-gradient(145deg,#0B3A3D,#062B30)!important;border-color:rgba(151,232,216,.25)!important}
+.modal-close,.floating-nav{background:rgba(7,48,52,.94)!important;border-color:rgba(151,232,216,.22)!important}
+.floating-nav button{color:#DDF9F0!important}
+.toast{background:#0C4848!important;border-color:rgba(115,229,208,.34)!important;color:#F2FBF7!important}
+.danger{background:rgba(170,73,82,.15)!important;border-color:rgba(230,130,138,.35)!important;color:#FFD6D9!important}
+
+/* Login remains a single, isolated screen; same palette as the workspace. */
+body.login-active{background:#041F23!important;color:#F2FBF7!important}
+body.login-active #loginView.login-view{
+  position:fixed!important;inset:0!important;z-index:99999!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+  padding:22px!important;
+  background:radial-gradient(ellipse at 50% 12%,rgba(76,210,187,.19),transparent 42%),radial-gradient(ellipse at 100% 100%,rgba(26,111,103,.20),transparent 44%),linear-gradient(145deg,#041F23 0%,#07383B 52%,#05272C 100%)!important;
+}
+body.login-active #loginView .login-card{
+  width:min(100%,400px)!important;padding:clamp(27px,6vw,38px)!important;
+  border:1px solid rgba(153,238,220,.23)!important;border-radius:24px!important;
+  background:linear-gradient(155deg,rgba(13,65,66,.97),rgba(6,43,48,.98))!important;
+  box-shadow:0 28px 85px rgba(0,12,15,.38),inset 0 1px 0 rgba(226,255,246,.08)!important;
+  backdrop-filter:blur(22px)!important;
+}
+body.login-active #loginView .login-logo-wrap{
+  width:54px!important;height:54px!important;margin:0 auto 15px!important;padding:8px!important;
+  border-radius:17px!important;background:linear-gradient(145deg,#0E5555,#073337)!important;
+  border:1px solid rgba(123,238,215,.52)!important;
+  box-shadow:0 0 0 5px rgba(104,229,204,.055),0 0 27px rgba(83,222,197,.20),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+body.login-active #loginView .login-logo{filter:drop-shadow(0 0 7px rgba(113,239,215,.52))!important;animation:dhLogoGlow 4.8s ease-in-out infinite!important}
+body.login-active #loginView .login-brand-name{color:#F2FBF7!important;font:750 16px/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.17em!important}
+body.login-active #loginView .login-brand-subtitle{color:#83DCC9!important;font:650 8px/1.5 Inter,system-ui,sans-serif!important;letter-spacing:.23em!important}
+body.login-active #loginView .login-welcome{margin:30px 0 22px!important;text-align:left!important}
+body.login-active #loginView .login-welcome h1{color:#F1FBF7!important;font:700 26px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.035em!important}
+body.login-active #loginView .login-welcome p{color:#A9C9C0!important;font:400 12px/1.65 Inter,system-ui,sans-serif!important}
+body.login-active #loginView .login-fields label{color:#B8EDE0!important;font:700 9px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.13em!important}
+body.login-active #loginView .login-fields input{height:52px!important;min-height:52px!important;padding:0 15px!important;border-radius:12px!important;background:rgba(3,34,39,.72)!important;border:1px solid rgba(148,224,208,.24)!important;color:#F2FBF7!important;font:400 14px Inter,system-ui,sans-serif!important;box-shadow:none!important}
+body.login-active #loginView .login-fields input::placeholder{color:#83A99F!important}
+body.login-active #loginView .login-fields input:focus{border-color:#71E6D0!important;box-shadow:0 0 0 3px rgba(113,230,208,.14)!important}
+body.login-active #loginView .login-fields .primary{height:54px!important;min-height:54px!important;margin-top:20px!important;border:0!important;border-radius:12px!important;background:linear-gradient(115deg,#37BDAA,#83EBD5)!important;color:#052D30!important;font:750 14px Inter,system-ui,sans-serif!important;box-shadow:0 10px 24px rgba(56,195,174,.20)!important}
+body.login-active #loginView .login-fields .primary:hover{background:linear-gradient(115deg,#78EBD5,#B4F7E7)!important}
+body.login-active #loginView .login-btn-arrow{font-size:17px!important;color:#06383A!important}
+body.login-active #loginView .login-secure-note{margin-top:22px!important;color:#8FB7AC!important;font:650 8px Inter,system-ui,sans-serif!important;letter-spacing:.15em!important}
+body.login-active #loginView .login-secure-dot{background:#75E9D2!important;box-shadow:0 0 0 4px rgba(117,233,210,.12),0 0 12px rgba(117,233,210,.45)!important}
+body.login-active #loginView .login-status{color:#A9EADB!important}
+@media(max-width:480px){
+ body.login-active #loginView.login-view{padding:19px!important}
+ body.login-active #loginView .login-card{width:min(100%,390px)!important;padding:29px 23px 25px!important;border-radius:21px!important}
+ body.login-active #loginView .login-logo-wrap{width:50px!important;height:50px!important;margin-bottom:13px!important}
+ body.login-active #loginView .login-welcome{margin:25px 0 18px!important}
+ body.login-active #loginView .login-welcome h1{font-size:24px!important}
+}
+@media(prefers-reduced-motion:reduce){body.login-active #loginView .login-logo{animation:none!important}}
+
+/* DREAM HOUSE — balanced Petrol & Mint palette refinement
+   Intent: airy mobile workspace, deep-petrol anchors, mint used as a measured accent. */
+:root{
+  color-scheme:light;
+  --dh-petrol:#073B40;
+  --dh-petrol-deep:#052D32;
+  --dh-petrol-mid:#0C5557;
+  --dh-mint:#65DCC6;
+  --dh-mint-soft:#DDF5EE;
+  --dh-canvas:#F2F8F5;
+  --dh-surface:#FFFFFF;
+  --dh-surface-soft:#EAF4F0;
+  --dh-ink:#173B3C;
+  --dh-muted:#718783;
+  --dh-line:#D9E8E2;
+  --abyss:var(--dh-petrol-deep);
+  --midnight:var(--dh-canvas);
+  --slate:var(--dh-surface);
+  --carbon:var(--dh-surface-soft);
+  --plum:var(--dh-mint-soft);
+  --border:var(--dh-line);
+  --graphite:#D6E6E0;
+  --steel:#BFD8D0;
+  --smoke:var(--dh-muted);
+  --ash:#486762;
+  --bone:var(--dh-ink);
+  --coral:#B66D62;
+  --blue:#3D9C91;
+  --violet:#7EAAA0;
+  --green:var(--dh-mint);
+  --grad:linear-gradient(120deg,#35B9A7,#75E5D0);
+}
+html,body{background:var(--dh-canvas)!important;color:var(--dh-ink)!important}
+body{font-family:Cairo,Inter,system-ui,sans-serif}
+.app{background:radial-gradient(900px 420px at 88% -160px,rgba(101,220,198,.17),transparent 68%),var(--dh-canvas)!important;color:var(--dh-ink)!important}
+.topbar{background:rgba(5,45,50,.97)!important;border-bottom:1px solid rgba(101,220,198,.22)!important;box-shadow:0 8px 24px rgba(5,45,50,.10)!important}
+.brand strong{color:#F4FFFB!important}.brand small{color:#A9D7CC!important}
+.brand-mark,.brand-mark.small{background:linear-gradient(145deg,#0D5557,#073B40)!important;border:1px solid rgba(101,220,198,.48)!important;box-shadow:0 5px 15px rgba(5,45,50,.16)!important}
+.icon-btn,.user-pill{background:rgba(255,255,255,.08)!important;border-color:rgba(185,238,224,.22)!important;color:#E7FBF5!important}
+.primary,.primary.full{background:linear-gradient(120deg,#45C7B3,#83E8D4)!important;color:#07383B!important;border:1px solid rgba(42,163,147,.16)!important;box-shadow:0 7px 18px rgba(42,163,147,.16)!important;font-weight:800}
+.primary:hover,.primary.full:hover{background:linear-gradient(120deg,#69DCC8,#A2F1E2)!important;box-shadow:0 9px 22px rgba(42,163,147,.22)!important}
+.ghost{background:#FFFFFF!important;color:var(--dh-petrol)!important;border:1px solid var(--dh-line)!important}
+.ghost:hover,.icon-btn:hover{background:var(--dh-mint-soft)!important;color:var(--dh-petrol-deep)!important}
+.shell{color:var(--dh-ink)!important}
+/* Hero stays the strong branded focal point; the rest of the page stays light. */
+.hero{background:radial-gradient(ellipse at 82% 12%,rgba(101,220,198,.20),transparent 38%),linear-gradient(125deg,#07363B 0%,#0A5052 68%,#12645F 100%)!important;border:1px solid rgba(70,178,160,.34)!important;box-shadow:0 18px 42px rgba(5,55,58,.13)!important}
+.hero:before{border-color:rgba(210,255,244,.13)!important}
+.hero:after{background:radial-gradient(ellipse,rgba(101,220,198,.20),transparent 68%)!important}
+.hero h2,.hero h2 span{color:#F4FFFB!important}.hero p{color:#C4E4DA!important}
+.announcement{background:rgba(255,255,255,.09)!important;border:1px solid rgba(195,245,231,.25)!important;color:#BDF5E7!important}
+.hero-stat{background:rgba(255,255,255,.085)!important;border:1px solid rgba(193,244,230,.24)!important;color:#F4FFFB!important}
+.hero-stat strong{color:#8CEBD8!important}.hero-stat span,.hero-stat small{color:#C3E5DC!important}
+.nav-pills{background:rgba(255,255,255,.94)!important;border:1px solid var(--dh-line)!important;box-shadow:0 7px 20px rgba(8,58,59,.055)!important}
+.nav-pill{color:#597570!important}.nav-pill.active{background:var(--dh-petrol)!important;color:#F5FFFB!important;box-shadow:0 4px 12px rgba(7,59,64,.16)!important}
+.section-head h3,h3{color:var(--dh-petrol)!important}.eyebrow{color:#278F83!important}
+/* White cards and soft mint panels create breathing room; avoid full-page dark blocks. */
+.stat-card,.panel,.report-card,.property-card,.client-card,.team-intro,.team-instructions{
+ background:var(--dh-surface)!important;border:1px solid var(--dh-line)!important;color:var(--dh-ink)!important;
+ box-shadow:0 5px 18px rgba(13,66,65,.045)!important;border-radius:18px!important
+}
+.stat-card{border-top:3px solid rgba(101,220,198,.8)!important}
+.stat-card strong,.property-card strong,.client-card strong{color:var(--dh-petrol)!important}
+.stat-card small,.stat-card em,.panel-head span,.client-card p,.prop-area{color:var(--dh-muted)!important}
+.dot.blue{background:#3D9C91!important}.dot.violet{background:#86B6A9!important}.dot.coral{background:#C18478!important}.dot.green{background:#65CDB7!important}
+.quick-action{background:linear-gradient(145deg,#FFFFFF,#F3FAF7)!important;border:1px solid #DCECE6!important;color:var(--dh-ink)!important;box-shadow:0 3px 12px rgba(13,66,65,.035)!important}
+.quick-action:hover{background:#FFFFFF!important;border-color:#9DDCCE!important;box-shadow:0 9px 20px rgba(13,66,65,.08)!important}
+.quick-action .quick-icon,.report-icon{background:var(--dh-mint-soft)!important;color:#14796F!important;border:1px solid #C9ECE2!important}
+.quick-action b,.panel-head h4,.panel h4,.report-card h4,.client-card h4{color:var(--dh-petrol)!important}
+.quick-action small,.report-card p{color:var(--dh-muted)!important}
+.quick-action.accent{background:linear-gradient(145deg,#F1FBF7,#E7F6F0)!important;border-color:#C6E9DF!important}
+.system-badge,.tag,.field-hint{background:#E9F7F2!important;border:1px solid #CFECE3!important;color:#287E73!important}
+.property-row{background:#F6FBF8!important;border:1px solid #E0EEE8!important;color:var(--dh-ink)!important}
+.property-row .meta{color:var(--dh-muted)!important}.property-row .price,.prop-price{color:#167F74!important}
+.category-tabs,.filters{background:#FFFFFF!important;border:1px solid var(--dh-line)!important;border-radius:16px!important}
+.category-tab{background:#F5FAF7!important;border:1px solid #E0EEE8!important;color:#55736D!important}
+.category-tab.active{background:var(--dh-petrol)!important;color:#F5FFFB!important;border-color:var(--dh-petrol)!important}
+.category-tab b{background:#DDF5EE!important;color:#176D65!important}.category-tab.active b{background:rgba(255,255,255,.15)!important;color:#FFFFFF!important}
+.filters input,.filters select,.client-search input,.client-search select,.form-grid input,.form-grid select,.modal-card input,.modal-card select,.modal-card textarea{
+ background:#F8FCFA!important;color:var(--dh-ink)!important;border:1px solid #D7E8E1!important
+}
+input::placeholder,textarea::placeholder{color:#91A9A2!important}
+input:focus,select:focus,textarea:focus{border-color:#54BFAE!important;box-shadow:0 0 0 3px rgba(101,220,198,.16)!important}
+.property-card:hover,.client-card:hover{border-color:#A9DED1!important;box-shadow:0 10px 24px rgba(13,66,65,.075)!important}
+.property-card.selected{background:#F0FAF6!important;border-color:#52BDAA!important;box-shadow:0 0 0 2px rgba(82,189,170,.12)!important}
+.check{background:#F3FAF7!important;border-color:#CDE5DC!important;color:var(--dh-petrol)!important}.check.on{background:#48BDAA!important;border-color:#48BDAA!important;color:#06383B!important}
+.property-card .prop-meta span{background:#F1F8F5!important;border:1px solid #E1EEE8!important;color:#55736D!important}
+.floating-nav{background:rgba(5,45,50,.96)!important;border:1px solid rgba(101,220,198,.25)!important;box-shadow:0 10px 26px rgba(5,45,50,.18)!important}
+.floating-nav button{color:#C8E9E0!important}.floating-nav button.active{background:linear-gradient(120deg,#45C7B3,#83E8D4)!important;color:#07383B!important}
+.modal{background:rgba(3,35,39,.58)!important}.modal-card{background:#FFFFFF!important;color:var(--dh-ink)!important;border:1px solid #D7E8E1!important;box-shadow:0 22px 70px rgba(5,45,50,.20)!important}
+.modal-card h3,.modal-card label{color:var(--dh-petrol)!important}.modal-close{background:#EAF7F2!important;color:var(--dh-petrol)!important;border:1px solid #D0EAE1!important}
+.smart-fields,.smart-helper{background:#F0F8F4!important;border:1px solid #D9ECE4!important;color:var(--dh-ink)!important}
+.type-quick button{background:#F5FAF7!important;border:1px solid #D9EAE3!important;color:#55736D!important}
+.type-quick button.active,.type-quick button:hover{background:var(--dh-petrol)!important;color:#FFFFFF!important;border-color:var(--dh-petrol)!important}
+.toast{background:var(--dh-petrol)!important;color:#F5FFFB!important;border:1px solid rgba(101,220,198,.36)!important}
+/* Login: same petrol/mint identity, but a brighter, cleaner card with generous whitespace. */
+body.login-active{background:#EAF5F0!important;color:var(--dh-ink)!important}
+body.login-active #loginView.login-view{
+ background:radial-gradient(ellipse at 50% 0%,rgba(126,231,211,.24),transparent 48%),linear-gradient(145deg,#07383D 0%,#0B5555 58%,#073B40 100%)!important;
+}
+body.login-active #loginView .login-card{
+ background:linear-gradient(160deg,#FFFFFF 0%,#F7FCF9 100%)!important;
+ border:1px solid rgba(196,235,222,.9)!important;
+ box-shadow:0 26px 76px rgba(0,22,25,.28),0 0 0 7px rgba(216,250,239,.055)!important;
+ color:var(--dh-ink)!important
+}
+body.login-active #loginView .login-logo-wrap{background:linear-gradient(145deg,#0B5557,#07383D)!important;border:1px solid rgba(101,220,198,.65)!important;box-shadow:0 0 0 5px rgba(101,220,198,.10),0 8px 20px rgba(7,59,64,.17)!important}
+body.login-active #loginView .login-brand-name{color:var(--dh-petrol)!important}
+body.login-active #loginView .login-brand-subtitle{color:#398F83!important}
+body.login-active #loginView .login-welcome h1{color:var(--dh-petrol)!important}
+body.login-active #loginView .login-welcome p{color:#718783!important}
+body.login-active #loginView .login-fields label{color:#39766F!important}
+body.login-active #loginView .login-fields input{background:#F3F9F6!important;border:1px solid #D7E9E2!important;color:var(--dh-ink)!important}
+body.login-active #loginView .login-fields input::placeholder{color:#91A9A2!important}
+body.login-active #loginView .login-fields input:focus{border-color:#53BFAE!important;box-shadow:0 0 0 3px rgba(101,220,198,.17)!important}
+body.login-active #loginView .login-fields .primary{background:linear-gradient(120deg,#42BDAA,#7CE4D0)!important;color:#07383B!important;box-shadow:0 8px 18px rgba(42,163,147,.18)!important}
+body.login-active #loginView .login-fields .primary:hover{background:linear-gradient(120deg,#68D9C5,#A1F0E1)!important}
+body.login-active #loginView .login-secure-note{color:#79938C!important}
+body.login-active #loginView .login-secure-dot{background:#40BDA9!important;box-shadow:0 0 0 4px rgba(64,189,169,.12)!important}
+body.login-active #loginView .login-status{color:#287E73!important}
+@media(max-width:600px){
+ .shell{width:calc(100% - 22px)!important;padding-top:16px!important}
+ .hero{border-radius:22px!important}
+ .nav-pills{background:rgba(255,255,255,.97)!important}
+ .stat-card,.panel,.report-card,.property-card,.client-card{box-shadow:0 4px 14px rgba(13,66,65,.04)!important}
+ .floating-nav{max-width:calc(100% - 20px)!important}
+}

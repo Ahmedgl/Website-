@@ -12,22 +12,31 @@
   function rtl(ctx,text,x,y,w,size,color,weight='500',maxLines=2){ctx.font=`${weight} ${size}px Cairo, Arial, sans-serif`;ctx.fillStyle=color;ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';const lines=wrap(ctx,text,w,ctx.font).slice(0,maxLines);const lh=Math.round(size*1.45);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return lines.length*lh;}
   function ltr(ctx,text,x,y,size,color,weight='500'){ctx.font=`${weight} ${size}px Inter, Arial, sans-serif`;ctx.fillStyle=color;ctx.direction='ltr';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(clean(text),x,y);}
   function drawBrandMark(ctx,cx,cy,r){
-    // Quiet architectural seal: a fine circular frame and a custom DH monogram.
+    // DREAM HOUSE architectural skyline: a precise three-volume monogram, not a house pictogram.
     ctx.save();
-    const g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-    g.addColorStop(0,'#EAF5EF');g.addColorStop(1,'#9CEBDD');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
-    ctx.lineWidth=Math.max(1.2,r*.035);ctx.strokeStyle='#35D9C1';ctx.beginPath();ctx.arc(cx,cy,r*.88,0,Math.PI*2);ctx.stroke();
-    ctx.strokeStyle='#08796F';ctx.lineWidth=Math.max(2,r*.075);ctx.lineCap='round';ctx.lineJoin='round';
-    // D: open geometric curve; H: two quiet verticals and a bridge.
-    ctx.beginPath();ctx.moveTo(cx-r*.42,cy-r*.42);ctx.lineTo(cx-r*.16,cy-r*.42);
-    ctx.quadraticCurveTo(cx+r*.23,cy-r*.42,cx+r*.23,cy);
-    ctx.quadraticCurveTo(cx+r*.23,cy+r*.42,cx-r*.16,cy+r*.42);
-    ctx.lineTo(cx-r*.42,cy+r*.42);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx-r*.02,cy-r*.42);ctx.lineTo(cx-r*.02,cy+r*.42);
-    ctx.moveTo(cx-r*.02,cy);ctx.lineTo(cx+r*.43,cy);
-    ctx.moveTo(cx+r*.43,cy-r*.42);ctx.lineTo(cx+r*.43,cy+r*.42);ctx.stroke();
-    ctx.fillStyle='#08796F';ctx.beginPath();ctx.arc(cx+r*.43,cy-r*.42,Math.max(1.8,r*.045),0,Math.PI*2);ctx.fill();
+    const s=r/50;
+    const X=v=>cx+v*s, Y=v=>cy+v*s;
+    const stroke=ctx.createLinearGradient(X(-42),Y(-42),X(42),Y(42));
+    stroke.addColorStop(0,'#F4FBF8');stroke.addColorStop(.55,'#9CEBDD');stroke.addColorStop(1,'#35BDAA');
+    ctx.lineCap='round';ctx.lineJoin='round';
+    // Open architectural frame with measured corner cuts.
+    ctx.strokeStyle='rgba(156,235,221,.48)';ctx.lineWidth=1.15*s;
+    ctx.beginPath();ctx.moveTo(X(-39),Y(-22));ctx.lineTo(X(-39),Y(34));ctx.lineTo(X(39),Y(34));ctx.lineTo(X(39),Y(-22));ctx.stroke();
+    // Three interlocking building volumes, with a taller central tower.
+    ctx.strokeStyle=stroke;ctx.lineWidth=3.1*s;
+    ctx.beginPath();
+    ctx.moveTo(X(-31),Y(30));ctx.lineTo(X(-31),Y(-2));ctx.lineTo(X(-12),Y(-2));ctx.lineTo(X(-12),Y(30));
+    ctx.moveTo(X(-9),Y(30));ctx.lineTo(X(-9),Y(-34));ctx.lineTo(X(12),Y(-34));ctx.lineTo(X(12),Y(30));
+    ctx.moveTo(X(15),Y(30));ctx.lineTo(X(15),Y(-13));ctx.lineTo(X(32),Y(-13));ctx.lineTo(X(32),Y(30));
+    ctx.stroke();
+    // Architectural floor bands and window divisions.
+    ctx.lineWidth=1.65*s;ctx.strokeStyle='rgba(183,240,228,.92)';
+    [-19,-7,5,17].forEach(y=>{ctx.beginPath();ctx.moveTo(X(-29),Y(y));ctx.lineTo(X(-14),Y(y));ctx.stroke()});
+    [-23,-10,3,16].forEach(y=>{ctx.beginPath();ctx.moveTo(X(17),Y(y));ctx.lineTo(X(30),Y(y));ctx.stroke()});
+    [-21,-7,7,21].forEach(y=>{ctx.beginPath();ctx.moveTo(X(-6),Y(y));ctx.lineTo(X(9),Y(y));ctx.stroke()});
+    // Fine foundation line and a restrained mint datum point.
+    ctx.strokeStyle='rgba(183,240,228,.72)';ctx.lineWidth=1.4*s;ctx.beginPath();ctx.moveTo(X(-43),Y(38));ctx.lineTo(X(43),Y(38));ctx.stroke();
+    ctx.fillStyle='#55D6C0';ctx.beginPath();ctx.arc(X(12),Y(-34),2.8*s,0,Math.PI*2);ctx.fill();
     ctx.restore();
   }
   function groupOf(x){if(x?.category==='أراضي'||String(x?.type||'').includes('أرض')||x?.type==='أسهم')return 'أراضي';if(['شقة','فيلا'].includes(x?.type))return 'شقق';if(['عمارة','برج','بيت','بيت مشاركة'].includes(x?.type))return 'عمارات';return 'أخرى';}
@@ -213,60 +222,77 @@
     const blob=addPdf(jpegs),file=new File([blob],filename,{type:'application/pdf'});if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:filename});return 'shared'}catch(e){if(e?.name==='AbortError')return 'cancelled'}}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);setTimeout(()=>URL.revokeObjectURL(url),120000);return 'downloaded';
   }
 
-  // One-page DREAM HOUSE social flyer: deep petroleum + luminous mint editorial identity.
+  // One-page premium social flyer: calm light canvas, petroleum structure and mint highlights.
   function socialFlyerPage(raw,pageNo,totalPages){
     const v=derived(raw),c=document.createElement('canvas');c.width=A4W;c.height=A4H;const ctx=c.getContext('2d');
-    const P={deep:'#062D32',petrol:'#073F46',teal:'#0B6668',mint:'#55D6C0',mintSoft:'#B7F0E4',white:'#F4FBF8',muted:'#B8D9D2',line:'#2D7777',panel:'#0A4A50'};
-    // Deep petroleum field with a restrained mint glow; no olive, gold or yellow tones.
-    const bg=ctx.createLinearGradient(0,0,A4W,A4H);bg.addColorStop(0,P.deep);bg.addColorStop(.52,P.petrol);bg.addColorStop(1,'#05282E');ctx.fillStyle=bg;ctx.fillRect(0,0,A4W,A4H);
-    const glow=ctx.createRadialGradient(A4W*.78,280,10,A4W*.78,280,760);glow.addColorStop(0,'rgba(85,214,192,.16)');glow.addColorStop(1,'rgba(85,214,192,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,A4W,900);
-    // Fine architectural frame and header.
-    ctx.strokeStyle='rgba(183,240,228,.48)';ctx.lineWidth=2;roundRect(ctx,28,28,A4W-56,A4H-56,28);ctx.stroke();
-    drawBrandMark(ctx,A4W/2,94,30);
-    ctx.textAlign='center';ctx.textBaseline='top';ctx.direction='ltr';ctx.font='700 37px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.fillText('DREAM HOUSE',A4W/2,137);
-    ctx.font='500 13px Inter,Arial,sans-serif';ctx.fillStyle=P.mintSoft;ctx.fillText('REAL ESTATE  ·  PROPERTY COLLECTION',A4W/2,184);
-    // Mint divider with a small center detail.
-    ctx.strokeStyle='rgba(85,214,192,.62)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(150,222);ctx.lineTo(A4W-150,222);ctx.stroke();
-    ctx.fillStyle=P.mint;ctx.beginPath();ctx.arc(A4W/2,222,4,0,Math.PI*2);ctx.fill();
+    const P={deep:'#07383D',petrol:'#0A5155',teal:'#167B78',mint:'#66D9C4',mintSoft:'#DDF7F0',paper:'#F2F7F4',white:'#FFFFFF',ink:'#173C3D',muted:'#68827D',line:'#D6E6E0',soft:'#E8F4EF'};
+    // Soft, low-contrast paper background keeps the listing comfortable to read.
+    const bg=ctx.createLinearGradient(0,0,A4W,A4H);bg.addColorStop(0,'#F7FAF8');bg.addColorStop(1,P.paper);ctx.fillStyle=bg;ctx.fillRect(0,0,A4W,A4H);
+    // Restrained outer frame and header band.
+    ctx.strokeStyle='#D7E6E0';ctx.lineWidth=2;roundRect(ctx,26,26,A4W-52,A4H-52,28);ctx.stroke();
+    ctx.save();roundRect(ctx,28,28,A4W-56,178,24);ctx.clip();
+    const head=ctx.createLinearGradient(0,28,A4W,206);head.addColorStop(0,P.deep);head.addColorStop(1,P.petrol);ctx.fillStyle=head;ctx.fillRect(28,28,A4W-56,178);
+    const hg=ctx.createRadialGradient(940,35,10,940,35,430);hg.addColorStop(0,'rgba(102,217,196,.17)');hg.addColorStop(1,'rgba(102,217,196,0)');ctx.fillStyle=hg;ctx.fillRect(28,28,A4W-56,178);ctx.restore();
+    // Compact architectural mark and clean wordmark.
+    drawBrandMark(ctx,112,111,39);
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.direction='ltr';ctx.font='700 34px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.fillText('DREAM HOUSE',168,76);
+    ctx.font='600 13px Inter,Arial,sans-serif';ctx.fillStyle='#BFEFE4';ctx.fillText('REAL ESTATE  /  FAYOUM',170,121);
+    ctx.textAlign='right';ctx.font='700 15px Inter,Arial,sans-serif';ctx.fillStyle='#BFEFE4';ctx.fillText('PROPERTY SPOTLIGHT',A4W-82,76);
+    ctx.font='600 16px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.fillText(String(pageNo).padStart(2,'0')+'  /  '+String(totalPages).padStart(2,'0'),A4W-82,112);
+    // Main photograph: generous margins, natural crop and a subtle caption fade.
     const title=clean(v.title||v.type||'عقار مميز');
-    rtl(ctx,title,A4W-86,250,A4W-172,36,P.white,'700',2);
     const location=clean(v.area||v.location||v.address||'الفيوم');
-    rtl(ctx,`${v.type||'عقار'}  ·  ${v.purpose||'متاح'}  ·  ${location}`,A4W-88,346,A4W-176,18,P.muted,'500',1);
-    // Large, high-resolution property photograph is the hero of the flyer.
-    const photo=mediaCache.get(v.imageData)||mediaCache.get(v.sketchData),px=74,py=402,pw=A4W-148,ph=610;
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=26;ctx.shadowOffsetY=12;ctx.fillStyle=P.panel;roundRect(ctx,px-5,py-5,pw+10,ph+10,24);ctx.fill();ctx.restore();
+    const photo=mediaCache.get(v.imageData)||mediaCache.get(v.sketchData);
+    const px=70,py=232,pw=A4W-140,ph=620;
+    ctx.save();ctx.shadowColor='rgba(7,56,61,.13)';ctx.shadowBlur=22;ctx.shadowOffsetY=9;ctx.fillStyle=P.white;roundRect(ctx,px-3,py-3,pw+6,ph+6,24);ctx.fill();ctx.restore();
     ctx.save();roundRect(ctx,px,py,pw,ph,20);ctx.clip();
     if(photo){cropImage(ctx,photo,px,py,pw,ph)}else{
-      const pg=ctx.createLinearGradient(px,py,px+pw,py+ph);pg.addColorStop(0,'#0D6264');pg.addColorStop(1,P.deep);ctx.fillStyle=pg;ctx.fillRect(px,py,pw,ph);drawBrandMark(ctx,A4W/2,py+ph/2,92);
-      ctx.font='600 20px Cairo,Arial,sans-serif';ctx.fillStyle=P.mintSoft;ctx.textAlign='center';ctx.fillText('صورة العقار غير متاحة',A4W/2,py+ph/2+125);
+      const pg=ctx.createLinearGradient(px,py,px+pw,py+ph);pg.addColorStop(0,'#DDF3EB');pg.addColorStop(.55,'#B7DED2');pg.addColorStop(1,'#4F8881');ctx.fillStyle=pg;ctx.fillRect(px,py,pw,ph);
+      ctx.save();ctx.globalAlpha=.52;drawBrandMark(ctx,A4W/2,py+ph*.42,118);ctx.restore();
+      ctx.font='600 23px Cairo,Arial,sans-serif';ctx.fillStyle=P.deep;ctx.textAlign='center';ctx.fillText('صورة العقار غير متاحة',A4W/2,py+ph*.58);
     }
-    // Subtle lower photo fade helps the image sit naturally in the composition.
-    const fade=ctx.createLinearGradient(0,py+ph*.58,0,py+ph);fade.addColorStop(0,'rgba(3,35,40,0)');fade.addColorStop(1,'rgba(3,35,40,.24)');ctx.fillStyle=fade;ctx.fillRect(px,py,pw,ph);
+    const fade=ctx.createLinearGradient(0,py+ph*.52,0,py+ph);fade.addColorStop(0,'rgba(5,38,42,0)');fade.addColorStop(.48,'rgba(5,38,42,.38)');fade.addColorStop(1,'rgba(5,38,42,.88)');ctx.fillStyle=fade;ctx.fillRect(px,py,pw,ph);
     ctx.restore();
-    ctx.strokeStyle='rgba(85,214,192,.85)';ctx.lineWidth=2;roundRect(ctx,px,py,pw,ph,20);ctx.stroke();
-    // Price is the clearest callout, paired with the area for quick scanning.
-    const panelY=1042,panelH=142;ctx.fillStyle='#0B5B60';roundRect(ctx,74,panelY,A4W-148,panelH,22);ctx.fill();
-    ctx.strokeStyle='rgba(85,214,192,.55)';ctx.lineWidth=1.5;roundRect(ctx,74,panelY,A4W-148,panelH,22);ctx.stroke();
-    rtl(ctx,'السعر المطلوب',A4W-112,panelY+19,420,15,P.mintSoft,'600',1);
-    rtl(ctx,v.priceText||(has(v.price)?money(v.price):'السعر عند التواصل'),A4W-112,panelY+52,420,34,P.white,'700',1);
-    ctx.strokeStyle='rgba(183,240,228,.42)';ctx.beginPath();ctx.moveTo(600,panelY+27);ctx.lineTo(600,panelY+panelH-27);ctx.stroke();
-    rtl(ctx,'المساحة',550,panelY+22,400,14,P.mintSoft,'600',1);
-    rtl(ctx,has(v.sizeText)?v.sizeText:(has(v.size)?`${v.size} م²`:'غير محددة'),550,panelY+57,400,25,P.white,'700',1);
-    // Facts adapt to the property category so land, apartments and buildings each show relevant data.
+    ctx.strokeStyle='rgba(10,81,85,.24)';ctx.lineWidth=2;roundRect(ctx,px,py,pw,ph,20);ctx.stroke();
+    // Category pill stays away from the image focal point.
+    const chip=clean(v.type||'عقار');ctx.fillStyle='rgba(7,56,61,.88)';roundRect(ctx,px+24,py+24,205,48,22);ctx.fill();
+    rtl(ctx,chip,px+211,py+37,164,16,'#DDF7F0','700',1);
+    rtl(ctx,title,A4W-108,py+ph-128,A4W-216,40,P.white,'700',2);
+    rtl(ctx,location+'  ·  '+clean(v.purpose||'متاح الآن'),A4W-110,py+ph-43,A4W-220,18,'#DDF7F0','600',1);
+
+    // Price and area are the first facts below the image, on aligned cards.
+    const priceY=886,priceH=154;
+    const priceX=70,priceW=670,areaX=758,areaW=372;
+    ctx.fillStyle=P.deep;roundRect(ctx,priceX,priceY,priceW,priceH,20);ctx.fill();
+    ctx.fillStyle=P.mint;roundRect(ctx,priceX,priceY,priceW,8,4);ctx.fill();
+    rtl(ctx,'السعر المطلوب',priceX+priceW-24,priceY+22,priceW-48,16,'#BFEFE4','600',1);
+    const price=clean(v.priceText||(has(v.price)?money(v.price):'السعر عند التواصل'));
+    rtl(ctx,price,priceX+priceW-24,priceY+61,priceW-48,39,P.white,'700',1);
+    ctx.fillStyle=P.white;roundRect(ctx,areaX,priceY,areaW,priceH,20);ctx.fill();ctx.strokeStyle=P.line;ctx.lineWidth=2;roundRect(ctx,areaX,priceY,areaW,priceH,20);ctx.stroke();
+    rtl(ctx,'المساحة',areaX+areaW-24,priceY+24,areaW-48,16,P.muted,'600',1);
+    const area=has(v.sizeText)?v.sizeText:(has(v.size)?`${v.size} م²`:'غير محددة');
+    rtl(ctx,area,areaX+areaW-24,priceY+67,areaW-48,32,P.ink,'700',1);
+
+    // Three evenly spaced, light fact cards. Missing values are labelled clearly, never guessed.
     const g=groupOf(v);
-    const facts=g==='أراضي'?[['نوع الاستخدام',v.landUse||'—'],['عرض الشارع',has(v.streetWidth)?`${v.streetWidth} م`:'—'],['الواجهة',v.facade||v.buildingFacade||'—'],['الحالة',v.status||'متاح']]:
-      g==='شقق'?[['الغرف',hasNonZero(v.rooms)?String(v.rooms):'—'],['الحمامات',hasNonZero(v.baths)?String(v.baths):'—'],['الدور',v.floor||'—'],['التشطيب',v.finish||'—']]:
-      g==='عمارات'?[['عدد الأدوار',v.floors||v.floor||'—'],['المحلات',v.shops||'—'],['الواجهة',v.buildingFacade||v.facade||'—'],['الحالة',v.status||'متاح']]:
-      [['نوع العقار',v.type||'عقار'],['الغرض',v.purpose||'—'],['الحالة',v.status||'متاح'],['الموقع',location]];
-    const fx=74,fy=1210,fg=14,fw=(A4W-148-fg*3)/4,fh=104;
-    facts.forEach((f,i)=>{const x=fx+i*(fw+fg);ctx.fillStyle='rgba(9,83,88,.76)';roundRect(ctx,x,fy,fw,fh,16);ctx.fill();ctx.strokeStyle='rgba(85,214,192,.34)';ctx.lineWidth=1.2;roundRect(ctx,x,fy,fw,fh,16);ctx.stroke();rtl(ctx,f[0],x+fw-13,fy+15,fw-26,13,P.mintSoft,'600',1);rtl(ctx,f[1],x+fw-13,fy+49,fw-26,17,P.white,'700',2)});
-    // Description is kept concise to avoid crowding and clipping.
-    const desc=clean(v.desc||'للتفاصيل والمعاينة، يسعدنا تواصلكم مع DREAM HOUSE.');
-    rtl(ctx,desc,A4W-92,1342,A4W-184,15,'#D7EEE8','500',2);
-    ctx.strokeStyle='rgba(85,214,192,.5)';ctx.beginPath();ctx.moveTo(110,1420);ctx.lineTo(A4W-110,1420);ctx.stroke();
-    // Public social artwork: no employee or owner names; company identity and contact numbers only.
-    ctx.font='700 17px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.textAlign='center';ctx.direction='ltr';ctx.fillText('01035032020  ·  01005222621',A4W/2,1454);
-    ctx.font='500 11px Inter,Arial,sans-serif';ctx.fillStyle='#91C9BE';ctx.fillText(`DREAM HOUSE  ·  ${pageNo} / ${totalPages}`,A4W/2,1530);
+    const facts=g==='أراضي'?[['الاستخدام',v.landUse||'غير محدد'],['عرض الشارع',has(v.streetWidth)?`${v.streetWidth} م`:'غير محدد'],['الواجهة',v.facade||v.buildingFacade||'غير محددة']]:
+      g==='شقق'?[['الغرف',hasNonZero(v.rooms)?String(v.rooms):'غير محدد'],['الحمامات',hasNonZero(v.baths)?String(v.baths):'غير محدد'],['التشطيب',v.finish||'غير محدد']]:
+      g==='عمارات'?[['عدد الأدوار',v.floors||v.floor||'غير محدد'],['المحلات',v.shops||'غير محدد'],['الواجهة',v.buildingFacade||v.facade||'غير محددة']]:
+      [['نوع العقار',v.type||'عقار'],['الغرض',v.purpose||'متاح'],['الحالة',v.status||'متاح']];
+    const fx=70,fy=1065,gap=18,fw=(A4W-140-gap*2)/3,fh=132;
+    facts.forEach((f,i)=>{const x=fx+i*(fw+gap);ctx.fillStyle=P.white;roundRect(ctx,x,fy,fw,fh,17);ctx.fill();ctx.strokeStyle=P.line;ctx.lineWidth=1.5;roundRect(ctx,x,fy,fw,fh,17);ctx.stroke();ctx.fillStyle=P.mint;roundRect(ctx,x+fw-13,fy+18,4,fh-36,2);ctx.fill();rtl(ctx,f[0],x+fw-25,fy+20,fw-48,15,P.muted,'600',1);rtl(ctx,clean(f[1]),x+fw-25,fy+59,fw-48,20,P.ink,'700',2)});
+    // Short description receives its own quiet line with generous breathing room.
+    const desc=clean(v.desc||'');
+    if(desc){ctx.fillStyle='#E8F4EF';roundRect(ctx,70,1224,A4W-140,102,16);ctx.fill();rtl(ctx,'تفاصيل العقار',A4W-96,1240,A4W-192,13,P.teal,'700',1);rtl(ctx,desc,A4W-96,1265,A4W-192,16,P.ink,'500',2)}
+    // Consistent brand footer: only the company name and public contact numbers.
+    ctx.fillStyle=P.deep;roundRect(ctx,70,1370,A4W-140,230,22);ctx.fill();
+    ctx.fillStyle='rgba(102,217,196,.14)';roundRect(ctx,70,1370,A4W-140,7,4);ctx.fill();
+    drawBrandMark(ctx,128,1464,34);
+    ctx.textAlign='left';ctx.direction='ltr';ctx.textBaseline='top';ctx.font='700 27px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.fillText('DREAM HOUSE',178,1429);
+    ctx.font='600 17px Inter,Arial,sans-serif';ctx.fillStyle='#BFEFE4';ctx.fillText('01035032020  ·  01005222621',180,1473);
+    ctx.textAlign='right';ctx.font='700 13px Inter,Arial,sans-serif';ctx.fillStyle='#BFEFE4';ctx.fillText('REAL ESTATE GROUP',A4W-100,1442);
+    ctx.font='500 12px Inter,Arial,sans-serif';ctx.fillStyle='#D5EAE4';ctx.fillText('PROPERTY COLLECTION',A4W-100,1472);
+    ctx.font='500 11px Inter,Arial,sans-serif';ctx.fillStyle='#9FCFC3';ctx.fillText('DREAM HOUSE  ·  FAYOUM',A4W-100,1520);
     return c;
   }
   async function exportSocialFlyers(items,filename){
