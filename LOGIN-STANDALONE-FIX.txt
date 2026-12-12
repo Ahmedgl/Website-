@@ -1,0 +1,11 @@
+DREAM HOUSE — UI refinement
+
+- Login is now one centered English-only card with the DH logo and no decorative hero artwork.
+- The property showcase uses a clean image-and-details layout, stacked on mobile to avoid overlap.
+- Property filters include All, Apartments, Buildings, Lands, and Other; area options are populated from saved property locations.
+- The Team section is visible only when the signed-in email exactly matches the configured owner email in app.js.
+
+No Supabase schema, credentials, stored property records, or PDF engine were changed.
+The browser UI was statically checked; live Supabase authorization and iPhone rendering still require deployment testing.
+
+For database-level privacy of the Team directory and Activity History, run owner-team-access.sql once in Supabase SQL Editor. This is separate from the visual update and does not touch property/client rows.
