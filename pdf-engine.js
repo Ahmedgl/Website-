@@ -264,9 +264,9 @@
     const desc=clean(v.desc||'للتفاصيل والمعاينة، يسعدنا تواصلكم مع DREAM HOUSE.');
     rtl(ctx,desc,A4W-92,1342,A4W-184,15,'#D7EEE8','500',2);
     ctx.strokeStyle='rgba(85,214,192,.5)';ctx.beginPath();ctx.moveTo(110,1420);ctx.lineTo(A4W-110,1420);ctx.stroke();
-    // Public social flyer: company identity and contact numbers only; never print a staff/owner name.
-    ctx.font='600 15px Inter,Arial,sans-serif';ctx.fillStyle=P.mintSoft;ctx.textAlign='center';ctx.direction='ltr';ctx.fillText('01035032020  ·  01005222621',A4W/2,1452);
-    ctx.font='500 11px Inter,Arial,sans-serif';ctx.fillStyle='#91C9BE';ctx.fillText(`DREAM HOUSE  ·  ${pageNo} / ${totalPages}`,A4W/2,1540);
+    // Public social artwork: no employee or owner names; company identity and contact numbers only.
+    ctx.font='700 17px Inter,Arial,sans-serif';ctx.fillStyle=P.white;ctx.textAlign='center';ctx.direction='ltr';ctx.fillText('01035032020  ·  01005222621',A4W/2,1454);
+    ctx.font='500 11px Inter,Arial,sans-serif';ctx.fillStyle='#91C9BE';ctx.fillText(`DREAM HOUSE  ·  ${pageNo} / ${totalPages}`,A4W/2,1530);
     return c;
   }
   async function exportSocialFlyers(items,filename){
