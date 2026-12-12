@@ -1,14 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DREAM HOUSE geometric DH monogram">
- <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#315B3D"/><stop offset="1" stop-color="#24352B"/></linearGradient>
-  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3C9"/></linearGradient>
-  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- </defs>
- <rect x="5" y="5" width="118" height="118" rx="27" fill="url(#bg)"/>
- <rect x="12" y="12" width="104" height="104" rx="21" fill="none" stroke="#DCE3C9" stroke-opacity=".42" stroke-width="1.3"/>
- <g fill="none" stroke="url(#line)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)">
-  <path d="M35 34H51C69 34 79 45 79 64S69 94 51 94H35V34Z"/>
-  <path d="M68 34V94M68 64H96M96 34V94"/>
- </g>
- <path d="M25 105H103" stroke="#DCE3C9" stroke-opacity=".5" stroke-width="1.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DREAM HOUSE architectural DH monogram">
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0F3E7"/>
+      <stop offset="1" stop-color="#B9C9A9"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="55" fill="none" stroke="#B9C9A9" stroke-opacity=".48" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="48" fill="none" stroke="#B9C9A9" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+    <path d="M34 35h14c19 0 30 11 30 29S67 93 48 93H34V35Z"/>
+    <path d="M66 35v58M66 64h29M95 35v58"/>
+  </g>
+  <circle cx="95" cy="35" r="4" fill="#C4A66A"/>
+  <path d="M27 105h74" stroke="#B9C9A9" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
 </svg>
