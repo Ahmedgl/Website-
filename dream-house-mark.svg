@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="DREAM HOUSE DH monogram">
+ <circle cx="80" cy="80" r="75" fill="#24352B"/>
+ <circle cx="80" cy="80" r="66" fill="none" stroke="#DCE3C9" stroke-width="2"/>
+ <path d="M43 48h25c24 0 38 12 38 32S92 112 68 112H43V48Z" fill="none" stroke="#F7F5EC" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M62 48v64M62 80h43M112 48v64" fill="none" stroke="#DCE3C9" stroke-width="4" stroke-linecap="square"/>
+ <circle cx="80" cy="80" r="3" fill="#315B3D"/>
+</svg>
