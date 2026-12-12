@@ -59,9 +59,44 @@ function propCategory(p){return p?.category||((p?.type||'').startsWith('أرض')
 function esc(v){return String(v??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]||m))}
 function showSection(id){$$('.section').forEach(x=>{x.classList.toggle('active-section',x.id===id);if(x.id===id){x.classList.remove('section-replay');void x.offsetWidth;x.classList.add('section-replay')}});$$('[data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===id));window.scrollTo({top:0,behavior:'smooth'})}
 $$('[data-section]').forEach(b=>b.onclick=()=>showSection(b.dataset.section));$$('[data-go]').forEach(b=>b.onclick=()=>showSection(b.dataset.go));
-async function doLogin(){const email=$('#loginUser').value.trim(),password=$('#loginPass').value;if(!sbClient){toast('إعداد Supabase غير مكتمل. راجع ملف supabase-config.js');return}const btn=$('#loginBtn');btn.disabled=true;try{const {data,error}=await sbClient.auth.signInWithPassword({email,password});if(error)throw error;currentUserEmail=(data.user?.email||email).toLowerCase();await loadMyRole();await loadCloudData();$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#logoutBtn').innerHTML=(ROLE_LABELS[currentRole]||'عضو الشركة')+' <span>↪</span>';toast('تم تسجيل الدخول وحفظ البيانات السحابية')}catch(err){console.error('Login failed',err);try{await sbClient.auth.signOut()}catch(_){}currentUserEmail='';currentRole='viewer';toast(err.message==='Invalid login credentials'?'البريد الإلكتروني أو كلمة المرور غير صحيحة':`تعذر الاتصال: ${err.message||'راجع إعدادات Supabase'}`)}finally{btn.disabled=false}}
-$('#loginBtn').onclick=doLogin;$('#loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});$('#logoutBtn').onclick=async()=>{if(sbClient)await sbClient.auth.signOut();cloudReady=false;currentUserEmail='';currentRole='viewer';$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden')};
-async function restoreAuthSession(){if(!sbClient)return;try{const {data:{session}}=await sbClient.auth.getSession();if(session){currentUserEmail=(session.user?.email||'').toLowerCase();await loadMyRole();await loadCloudData();$('#loginView').classList.add('hidden');$('#appView').classList.remove('hidden');$('#logoutBtn').innerHTML=(ROLE_LABELS[currentRole]||'عضو الشركة')+' <span>↪</span>'}}catch(err){console.error('Session restore failed',err);try{await sbClient.auth.signOut()}catch(_){}currentUserEmail='';currentRole='viewer';toast('تعذر تحميل بيانات Supabase. سجل الدخول مرة أخرى.')}}
+function setLoginStatus(message,isError=false){const status=$('#loginStatus');if(status){status.textContent=message||'';status.classList.toggle('is-error',!!isError);status.classList.toggle('is-visible',!!message)}}
+function enterWorkspace(){
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  document.documentElement.scrollTop=0;
+  $('#logoutBtn').innerHTML=(ROLE_LABELS[currentRole]||'Company Member')+' <span>↪</span>';
+}
+async function doLogin(){
+  const email=$('#loginUser').value.trim(),password=$('#loginPass').value;
+  if(!email||!password){setLoginStatus('Please enter your email address and password.',true);return}
+  if(!sbClient){setLoginStatus('Connection is not configured. Please contact your system administrator.',true);return}
+  const btn=$('#loginBtn'),label=btn.querySelector('.login-btn-label');
+  if(btn.disabled)return;
+  btn.disabled=true;btn.classList.add('is-loading');if(label)label.textContent='Signing in…';setLoginStatus('Verifying your secure access…');
+  try{
+    const {data,error}=await sbClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    currentUserEmail=(data.user?.email||email).toLowerCase();
+    await loadMyRole();
+    await loadCloudData();
+    setLoginStatus('Access granted. Opening your workspace…');
+    enterWorkspace();
+    toast('Welcome to DREAM HOUSE');
+  }catch(err){
+    console.error('Login failed',err);
+    try{await sbClient.auth.signOut()}catch(_){}
+    currentUserEmail='';currentRole='viewer';
+    const message=err.message==='Invalid login credentials'?'The email address or password is incorrect.':(err.message||'Please check your connection and try again.');
+    setLoginStatus(message,true);
+  }finally{
+    btn.disabled=false;btn.classList.remove('is-loading');if(label)label.textContent='Sign In';
+  }
+}
+$('#loginBtn').onclick=doLogin;
+$('#loginPass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLogin()}});
+$('#logoutBtn').onclick=async()=>{if(sbClient)await sbClient.auth.signOut();cloudReady=false;currentUserEmail='';currentRole='viewer';$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden');setLoginStatus('');window.scrollTo({top:0,left:0,behavior:'instant'})};
+async function restoreAuthSession(){if(!sbClient)return;try{const {data:{session}}=await sbClient.auth.getSession();if(session){currentUserEmail=(session.user?.email||'').toLowerCase();await loadMyRole();await loadCloudData();enterWorkspace()}}catch(err){console.error('Session restore failed',err);try{await sbClient.auth.signOut()}catch(_){}currentUserEmail='';currentRole='viewer';toast('تعذر تحميل بيانات Supabase. سجل الدخول مرة أخرى.')}}
 async function renderTeam(){if(!isPrimaryAdmin())return;const root=$('#teamList');if(!root)return;root.innerHTML='<div class="panel">جاري تحميل فريق الشركة...</div>';try{const {data,error}=await sbClient.from('dh_team_members').select('user_id,email,full_name,role,active,created_at').order('created_at',{ascending:true});if(error)throw error;teamMembers=data||[];root.innerHTML=teamMembers.map(m=>`<article class="team-member"><div class="team-avatar">${esc((m.full_name||m.email||'D').slice(0,1).toUpperCase())}</div><div class="team-person"><b>${esc(m.full_name||m.email)}</b><small>${esc(m.email)}</small></div><span class="team-role">${esc(ROLE_LABELS[m.role]||m.role)}</span>${m.email.toLowerCase()===PRIMARY_ADMIN_EMAIL?'<span class="owner-lock">مالك الشركة</span>':`<select aria-label="صلاحية الموظف" onchange="updateTeamRole('${m.user_id}',this.value)"><option value="manager" ${m.role==='manager'?'selected':''}>مدير</option><option value="agent" ${m.role==='agent'?'selected':''}>موظف</option><option value="viewer" ${m.role==='viewer'?'selected':''}>مشاهدة فقط</option></select><button class="ghost" onclick="toggleTeamMember('${m.user_id}',${!m.active})">${m.active?'إيقاف':'تفعيل'}</button>`}</article>`).join('')||'<div class="panel">لم تتم إضافة أعضاء بعد.</div>';const audit=$('#auditList');if(audit){const {data:logs,error:logError}=await sbClient.from('dh_audit_log').select('table_name,record_id,action,actor_email,changed_at').order('changed_at',{ascending:false}).limit(30);if(logError)throw logError;audit.innerHTML=(logs||[]).map(x=>`<article class="team-member"><div class="team-avatar">${x.action==='INSERT'?'＋':x.action==='DELETE'?'×':'↻'}</div><div class="team-person"><b>${esc(x.action==='INSERT'?'إضافة':x.action==='DELETE'?'حذف':'تعديل')} · ${esc(x.table_name==='dh_properties'?'عقار':'عميل')} ${esc(x.record_id)}</b><small>${esc(x.actor_email||'عضو الشركة')} · ${new Date(x.changed_at).toLocaleString('ar-EG')}</small></div></article>`).join('')||'<div class="panel">لا توجد عمليات مسجلة حتى الآن.</div>'}}catch(e){console.error(e);root.innerHTML='<div class="panel">تعذر تحميل الفريق أو سجل النشاط. تأكد من تشغيل تحديث قاعدة البيانات في Supabase.</div>'}}
 window.updateTeamRole=async(id,role)=>{if(!isPrimaryAdmin()||!['manager','agent','viewer'].includes(role))return;const {error}=await sbClient.from('dh_team_members').update({role}).eq('user_id',id);if(error){toast('تعذر تحديث الصلاحية: '+error.message);renderTeam();return}toast('تم تحديث صلاحية العضو');renderTeam()};
 window.toggleTeamMember=async(id,active)=>{if(!isPrimaryAdmin())return;const {error}=await sbClient.from('dh_team_members').update({active}).eq('user_id',id);if(error){toast('تعذر تحديث حالة العضو');return}toast(active?'تم تفعيل الحساب':'تم إيقاف الحساب');renderTeam()};

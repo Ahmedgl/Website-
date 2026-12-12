@@ -1,6 +1,5 @@
 -- DREAM HOUSE | Company workspace, roles and row-level security
--- Re-runnable policy setup. Existing property/client rows are preserved.
--- Only DREAM HOUSE-owned policies are replaced; unrelated policies are not dropped.
+-- Safe to re-run. Existing property/client rows are preserved.
 -- Owner account: dam572877@gmail.com
 create extension if not exists pgcrypto;
 
@@ -69,21 +68,12 @@ grant select,insert,update,delete on public.dh_properties,public.dh_clients to a
 grant select,update on public.dh_team_members to authenticated;
 grant select on public.dh_audit_log to authenticated;
 
--- Re-runnable policy setup: remove only policies owned by this DREAM HOUSE script.
--- Do not delete unrelated policies from these tables.
-drop policy if exists dh_team_read on public.dh_team_members;
-drop policy if exists dh_team_update_owner on public.dh_team_members;
-drop policy if exists dh_audit_read_management on public.dh_audit_log;
-
-drop policy if exists dh_properties_read on public.dh_properties;
-drop policy if exists dh_properties_insert on public.dh_properties;
-drop policy if exists dh_properties_update on public.dh_properties;
-drop policy if exists dh_properties_delete on public.dh_properties;
-
-drop policy if exists dh_clients_read on public.dh_clients;
-drop policy if exists dh_clients_insert on public.dh_clients;
-drop policy if exists dh_clients_update on public.dh_clients;
-drop policy if exists dh_clients_delete on public.dh_clients;
+-- Remove legacy permissive policies before applying role-aware policies.
+do $$ declare p record; begin
+  for p in select policyname,tablename from pg_policies where schemaname='public' and tablename in ('dh_properties','dh_clients','dh_team_members','dh_audit_log') loop
+    execute format('drop policy if exists %I on public.%I',p.policyname,p.tablename);
+  end loop;
+end $$;
 
 create policy dh_team_read on public.dh_team_members for select to authenticated
   using (public.dh_current_role() in ('owner','manager') or user_id=auth.uid());
@@ -140,12 +130,7 @@ create trigger dh_team_updated_at before update on public.dh_team_members for ea
 
 insert into storage.buckets(id,name,public) values('dh-property-images','dh-property-images',true)
 on conflict(id) do update set public=true;
--- Drop both current DREAM HOUSE policy names and legacy names before recreating them.
--- This fixes ERROR 42710 when this SQL file is run more than once.
 drop policy if exists dh_property_images_public_read on storage.objects;
-drop policy if exists dh_property_images_team_insert on storage.objects;
-drop policy if exists dh_property_images_team_update on storage.objects;
-drop policy if exists dh_property_images_manager_delete on storage.objects;
 drop policy if exists dh_property_images_auth_insert on storage.objects;
 drop policy if exists dh_property_images_auth_update on storage.objects;
 drop policy if exists dh_property_images_auth_delete on storage.objects;
