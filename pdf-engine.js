@@ -12,15 +12,15 @@
   function rtl(ctx,text,x,y,w,size,color,weight='500',maxLines=2){ctx.font=`${weight} ${size}px Cairo, Arial, sans-serif`;ctx.fillStyle=color;ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='top';const lines=wrap(ctx,text,w,ctx.font).slice(0,maxLines);const lh=Math.round(size*1.45);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return lines.length*lh;}
   function ltr(ctx,text,x,y,size,color,weight='500'){ctx.font=`${weight} ${size}px Inter, Arial, sans-serif`;ctx.fillStyle=color;ctx.direction='ltr';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(clean(text),x,y);}
   function drawBrandMark(ctx,cx,cy,r){
-    // Editorial DH monogram seal, matching the website identity (no house pictogram).
+    // Geometric DREAM HOUSE monogram, matching dream-house-mark.svg.
     ctx.save();
-    const g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#315B3D');g.addColorStop(1,'#24352B');
-    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-    ctx.lineWidth=Math.max(1.5,r*.035);ctx.strokeStyle='#315B3D';ctx.stroke();
-    ctx.beginPath();ctx.arc(cx,cy,r*.88,0,Math.PI*2);ctx.lineWidth=Math.max(1,r*.014);ctx.strokeStyle='rgba(220,227,201,.75)';ctx.stroke();
-    ctx.strokeStyle='#DCE3C9';ctx.lineWidth=Math.max(2,r*.075);ctx.lineJoin='round';ctx.lineCap='square';
-    ctx.beginPath();ctx.moveTo(cx-r*.46,cy-r*.42);ctx.lineTo(cx-r*.12,cy-r*.42);ctx.bezierCurveTo(cx+r*.34,cy-r*.42,cx+r*.47,cy-r*.20,cx+r*.47,cy);ctx.bezierCurveTo(cx+r*.47,cy+r*.25,cx+r*.30,cy+r*.42,cx-r*.12,cy+r*.42);ctx.lineTo(cx-r*.46,cy+r*.42);ctx.closePath();ctx.stroke();
-    ctx.strokeStyle='#F7F5EC';ctx.lineWidth=Math.max(1.5,r*.045);ctx.beginPath();ctx.moveTo(cx-r*.02,cy-r*.42);ctx.lineTo(cx-r*.02,cy+r*.42);ctx.moveTo(cx-r*.02,cy);ctx.lineTo(cx+r*.48,cy);ctx.stroke();
+    const size=r*2, x=cx-r, y=cy-r, radius=r*.28;
+    const g=ctx.createLinearGradient(x,y,x+size,y+size);g.addColorStop(0,'#315B3D');g.addColorStop(1,'#24352B');
+    roundRect(ctx,x,y,size,size,radius);ctx.fillStyle=g;ctx.fill();
+    ctx.lineWidth=Math.max(1,r*.035);ctx.strokeStyle='rgba(220,227,201,.65)';roundRect(ctx,x+r*.12,y+r*.12,size-r*.24,size-r*.24,radius*.72);ctx.stroke();
+    ctx.strokeStyle='#DCE3C9';ctx.lineWidth=Math.max(2,r*.09);ctx.lineJoin='miter';ctx.lineCap='square';
+    ctx.beginPath();ctx.moveTo(cx-r*.48,cy-r*.43);ctx.lineTo(cx-r*.17,cy-r*.43);ctx.bezierCurveTo(cx+r*.22,cy-r*.43,cx+r*.38,cy-r*.23,cx+r*.38,cy);ctx.bezierCurveTo(cx+r*.38,cy+r*.25,cx+r*.20,cy+r*.43,cx-r*.17,cy+r*.43);ctx.lineTo(cx-r*.48,cy+r*.43);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-r*.02,cy-r*.43);ctx.lineTo(cx-r*.02,cy+r*.43);ctx.moveTo(cx-r*.02,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx+r*.48,cy-r*.43);ctx.lineTo(cx+r*.48,cy+r*.43);ctx.stroke();
     ctx.restore();
   }
   function groupOf(x){if(x?.category==='أراضي'||String(x?.type||'').includes('أرض')||x?.type==='أسهم')return 'أراضي';if(['شقة','فيلا'].includes(x?.type))return 'شقق';if(['عمارة','برج','بيت','بيت مشاركة'].includes(x?.type))return 'عمارات';return 'أخرى';}
